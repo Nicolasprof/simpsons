@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Guias - Simpsons Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="clouds-bg"></div>
+
+    <div class="wrap">
+        <header class="main-header">
+            <h1>🍩 Painel Guias v4.3 <small>(Springfield Edition)</small></h1>
+        </header>
+
+        <div class="grid">
+            <div class="column-left">
+                
+                <div class="card card-alert" id="quickFixBox">
+                    <div class="hd"><h2>🔧 Correção Rápida (Moe's Fix)</h2></div>
+                    <div class="bd">
+                        <div class="legend" id="quickFixLabel">Clique em uma célula vazia (verde) para editar.</div>
+                        <input id="quickFixInput" placeholder="Nova Nomenclatura Manual..." disabled/>
+                        <div class="btns">
+                            <button class="small" id="quickFixApply" disabled>Aplicar na Linha</button>
+                            <button class="b-ok small" id="quickFixApplyAll" disabled>Aplicar a TODOS Visíveis</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="hd"><h2>🔍 Filtros (Lente do Bart)</h2></div>
+                    <div class="bd">
+                        <div class="filter-stack">
+                            <div class="kv"><select class="f-col"></select><div class="btns-row"><select class="f-op"><option value="contains">Contém</option><option value="equals">Igual</option><option value="starts">Começa</option></select><input class="f-val" placeholder="valor..."/></div></div>
+                            <div class="kv"><select class="f-col"></select><div class="btns-row"><select class="f-op"><option value="contains">Contém</option><option value="equals">Igual</option><option value="starts">Começa</option></select><input class="f-val" placeholder="valor..."/></div></div>
+                            <div class="kv"><select class="f-col"></select><div class="btns-row"><select class="f-op"><option value="contains">Contém</option><option value="equals">Igual</option><option value="starts">Começa</option></select><input class="f-val" placeholder="valor..."/></div></div>
+                        </div>
+                        <div class="btns mt-10">
+                            <button class="b-ok small" id="applyFilters">Aplicar Filtros</button>
+                            <button class="small" id="clearFilters">Limpar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="hd"><h2>📋 Comparação por Lista</h2></div>
+                    <div class="bd">
+                        <select id="cmpCol" class="mb-10"></select>
+                        <textarea id="cmpBox" placeholder="Cole lista aqui..."></textarea>
+                        <div class="btns mt-10">
+                            <button class="b-ok small" id="applyCompare">Marcar Coincidências</button>
+                            <button class="small" id="clearCompare">Limpar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="hd"><h2>📚 Catálogos (GEAP/CNEN)</h2></div>
+                    <div class="bd">
+                        <label>GEAP</label>
+                        <textarea id="catGeap" placeholder="Código; Descrição; Valor"></textarea>
+                        <label class="mt-10">CNEN</label>
+                        <textarea id="catCnen" placeholder="Código; Descrição; Valor"></textarea>
+                        <div class="btns mt-10">
+                            <button class="b-primary small" id="loadCats">Carregar Catálogos</button>
+                            <button class="small" id="clearCats">Limpar</button>
+                        </div>
+                        <div class="legend" id="catStats">Sem catálogos carregados.</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="hd"><h2>💰 Valores & Nomenclatura</h2></div>
+                    <div class="bd">
+                        <div class="btns">
+                            <button class="b-primary small" id="fillPrices">Preencher Valores</button>
+                            <button class="small" id="suggestNomen">Sugerir Nomenclatura</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="hd"><h2>💾 Exportar Dados</h2></div>
+                    <div class="bd">
+                        <div class="btns">
+                            <button class="small b-ok" id="btnCopy">Copiar (TSV)</button>
+                            <button class="small b-ok" id="btnCsv">CSV</button>
+                            <button class="small b-ok" id="btnTxt">TXT</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="hd"><h2>☁️ Backup Completo (JSON)</h2></div>
+                    <div class="bd">
+                        <div class="btns">
+                            <button class="small b-ok" id="btnJsonExport">Exportar Backup</button>
+                            <button class="small" id="btnJsonImport">Restaurar Backup</button>
+                        </div>
+                        <input type="file" id="jsonFileInput" accept=".json" style="display:none;"/>
+                    </div>
+                </div>
+            </div>
+
+            <div class="column-right">
+                
+                <div class="card">
+                    <div class="hd">
+                        <h2>👤 Depósito de Guias (500)</h2>
+                        <button class="small" id="addCol">+ Coluna</button>
+                    </div>
+                    <div class="bd">
+                        <div class="boneco-grid" id="bonecoGrid"></div>
+                        <div class="btns mt-10 split-btns">
+                            <button id="limparBonecos">Limpar Bonecos</button>
+                            <button class="b-danger" id="limparTabela">☢️ LIMPAR TABELA</button>
+                        </div>
+                        <div class="note"><b>Fluxo:</b> 1. Copie (Ctrl+C). 2. Clique no boneco vazio. 3. Configure e envie.</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="hd">
+                        <h2>🛒 Remessas (Kwik-E-Mart)</h2>
+                    </div>
+                    <div class="bd bg-checkout-header">
+                        <div class="btns checkout-controls">
+                            <strong id="checkoutGrandTotal">Total: R$ 0,00</strong>
+                            <button class="b-ok small" id="addRemessa">Nova</button>
+                            <button class="small b-danger" id="clearCheckout">Limpar</button>
+                        </div>
+                    </div>
+                    <div class="bd no-pad-top">
+                        <div class="remessa-container" id="remessaContainer"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="column-full">
+                <div class="card">
+                    <div class="hd">
+                        <h2>📄 Tabela de Dados</h2>
+                        <button class="small b-ok" id="btnCopyAll">Copiar Tudo</button>
+                    </div>
+                    <div class="bd">
+                        <div class="tableWrap" id="tblWrap">
+                            <table id="tbl"><thead></thead><tbody></tbody></table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="injModal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 id="injModalTitle">Configurar Boneco</h3>
+                <button class="small close-modal-btn" onclick="closeInjModal()">✖</button>
+            </div>
+            <div class="modal-body" id="injModalBody"></div>
+            <div class="modal-foot">
+                <button class="btn-left" onclick="saveBonecoConfigOnly()">💾 Salvar (Rascunho)</button>
+                <button onclick="closeInjModal()">Cancelar</button>
+                <button class="b-ok" id="btnConfirmInj">Confirmar e Enviar ✅</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

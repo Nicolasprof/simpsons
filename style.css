@@ -1,0 +1,6 @@
+/* style.css - coloque aqui seu CSS real do Painel Guias Springfield */
+body {
+  margin: 0;
+  font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #87ceeb;
+}
